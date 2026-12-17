@@ -2,14 +2,13 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.26.0"
+      version = "6.31.0"
     }
     random = {
       source  = "hashicorp/random"
       version = "3.0.1"
     }
   }
-  required_version = "~> 1.0"
 
   cloud { 
     organization = "josecitoCompania" 
@@ -18,7 +17,6 @@ terraform {
     } 
   } 
 }
-
 
 provider "aws" {
   region = "eu-north-1"
@@ -33,7 +31,7 @@ resource "aws_instance" "web" {
 
   user_data = <<-EOF
               #!/bin/bash
-              echo "Hola mundo cruel!" > index.html
+              echo "Hola mundo cruel" > index.html
               nohup busybox httpd -f -p 8080 &
               EOF
 }
